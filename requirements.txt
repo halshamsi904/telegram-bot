@@ -1,0 +1,7 @@
+# متطلبات تشغيل البوت
+# يُنصح بتحديث yt-dlp دوريًا: pip install -U yt-dlp
+
+aiogram>=3.13,<4.0
+yt-dlp>=2024.8.6
+aiohttp>=3.9
+python-dotenv>=1.0

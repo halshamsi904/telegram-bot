@@ -1,0 +1,19 @@
+services:
+  bot:
+    build: .
+    container_name: telegram-media-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # داخل الحاوية نستخدم مجلد بيانات دائمًا
+      DOWNLOAD_DIR: /data/downloads
+    volumes:
+      - ./data:/data
+      # فعّل السطر التالي فقط إذا كان ملف cookies.txt موجودًا
+      # - ./cookies.txt:/app/cookies.txt:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

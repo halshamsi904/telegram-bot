@@ -1,0 +1,20 @@
+# أسرار وإعدادات محلية
+.env
+cookies.txt
+
+# مجلدات التحميل المؤقتة
+downloads/
+data/
+
+# ملفات Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# أدوات التحرير وأنظمة التشغيل
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
