@@ -687,3 +687,48 @@ def _clean_error(message: str) -> str:
     text = text.replace("ERROR: ", "")
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     return (lines[0] if lines else "خطأ غير معروف")[:300]
+
+import requests
+from pathlib import Path
+
+def download_direct_url(url: str, output_dir: Path) -> Path:
+    """تحميل الروابط المباشرة وملفات الفيديو (.mp4) مباشرة عبر مكتبة requests"""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    file_path = output_dir / "downloaded_video.mp4"
+    
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+    
+    response = requests.get(url, headers=headers, stream=True, timeout=60)
+    response.raise_for_status()
+    
+    with open(file_path, "wb") as f:
+        for chunk in response.iter_content(chunk_size=8192):
+            if chunk:
+                f.write(chunk)
+                
+    return file_path
+    import requests
+from pathlib import Path
+
+def download_direct_url(url: str, output_dir: Path) -> Path:
+    """تحميل أي رابط مباشر أو ملف فيديو عبر الطلبات المباشرة"""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    file_path = output_dir / "downloaded_video.mp4"
+    
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        "Accept": "*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    
+    response = requests.get(url, headers=headers, stream=True, timeout=90)
+    response.raise_for_status()
+    
+    with open(file_path, "wb") as f:
+        for chunk in response.iter_content(chunk_size=16384):
+            if chunk:
+                f.write(chunk)
+                
+    return file_path
